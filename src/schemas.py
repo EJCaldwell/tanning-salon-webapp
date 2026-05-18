@@ -45,18 +45,40 @@ class PricingPlan(PricingPlanBase):
 
     model_config = ConfigDict(from_attributes=True)
 
-class AppointmentBase(BaseModel):
+class CreditBalance(BaseModel):
+    id: str
+    client_id: str
+    service_id: str
+    balance: int
+    is_monthly: bool
+    expires_at: Optional[datetime] = None
+
+    model_config = ConfigDict(from_attributes=True)
+
+class PlanPurchase(BaseModel):
+    plan_id: str
+
+class AppointmentCreate(BaseModel):
+    service_id: str
+    start_time: datetime
+    client_name: str
+    client_phone: str
+    is_walk_in: bool = False
+
+class AppointmentStatusUpdate(BaseModel):
+    status: AppointmentStatus
+
+class AvailableSlot(BaseModel):
+    start_time: datetime
+    end_time: datetime
+
+class Appointment(BaseModel):
+    id: str
     client_id: str
     service_id: str
     start_time: datetime
     end_time: datetime
-    status: AppointmentStatus = AppointmentStatus.SCHEDULED
-    is_walk_in: bool = False
-
-class AppointmentCreate(AppointmentBase):
-    pass
-
-class Appointment(AppointmentBase):
-    id: str
+    status: AppointmentStatus
+    is_walk_in: bool
 
     model_config = ConfigDict(from_attributes=True)

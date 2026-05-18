@@ -27,7 +27,7 @@ def test_client_model_structure():
     assert "email" in columns
     assert "created_at" in columns
     
-    assert columns["phone"]["unique"] is True
+    assert models.Client.__table__.c.phone.unique is True
     assert columns["name"]["nullable"] is False
 
 def test_service_model_structure():
